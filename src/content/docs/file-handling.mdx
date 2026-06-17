@@ -1,0 +1,62 @@
+---
+title: "File Handling"
+description: "ifstream, ofstream và fstream."
+tags: ["cpp", "files"]
+---
+
+## Quick Notes
+
+`ifstream` đọc file, `ofstream` ghi file, `fstream` đọc và ghi.
+Luôn kiểm tra stream mở thành công.
+Dùng RAII: file tự đóng khi stream ra khỏi scope.
+
+## Syntax
+
+```cpp
+std::ifstream in("input.txt");
+std::ofstream out("output.txt");
+```
+
+## Example
+
+```cpp
+#include <fstream>
+#include <iostream>
+#include <string>
+
+int main()
+{
+    std::ifstream in("input.txt");
+    if (!in) {
+        std::cerr << "cannot open input.txt\n";
+        return 1;
+    }
+
+    std::string line;
+    while (std::getline(in, line)) {
+        std::cout << line << '\n';
+    }
+}
+```
+
+## Modes
+
+| Mode | Meaning |
+| ---- | ------- |
+| `std::ios::in` | Read |
+| `std::ios::out` | Write |
+| `std::ios::app` | Append |
+| `std::ios::binary` | Binary mode |
+
+## Common Mistakes
+
+* Không kiểm tra `if (!file)` sau khi mở.
+* Nhầm path tương đối với working directory hiện tại.
+* Ghi file text nhưng quên newline giữa các record.
+
+## Search Keywords
+
+file handling
+xử lý file
+ifstream ofstream fstream
+read write append binary

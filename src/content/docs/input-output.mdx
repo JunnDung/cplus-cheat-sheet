@@ -1,0 +1,62 @@
+---
+title: "Input / Output"
+description: "cin, cout, cerr, getline và format số cơ bản."
+tags: ["cpp", "io"]
+---
+
+## Quick Notes
+
+`std::cin` đọc input, `std::cout` ghi output, `std::cerr` ghi lỗi.
+`std::getline` đọc cả dòng có dấu cách.
+`std::fixed` và `std::setprecision` giúp format số thực.
+
+## Syntax
+
+```cpp
+int age;
+std::cin >> age;
+std::cout << age << '\n';
+```
+
+## Common Tools
+
+| Tool | Use |
+| ---- | --- |
+| `std::cin` | Đọc token |
+| `std::cout` | In output |
+| `std::cerr` | In lỗi/debug |
+| `std::getline` | Đọc cả dòng |
+| `std::fixed` | In dạng fixed-point |
+| `std::setprecision(n)` | Số chữ số sau dấu thập phân khi dùng `fixed` |
+
+## Example
+
+```cpp
+#include <iomanip>
+#include <iostream>
+#include <string>
+
+int main()
+{
+    std::string name;
+    double score;
+
+    std::getline(std::cin, name);
+    std::cin >> score;
+
+    std::cout << name << ": " << std::fixed << std::setprecision(2) << score << '\n';
+}
+```
+
+## Common Mistakes
+
+* Gọi `getline` ngay sau `cin >> x` mà chưa bỏ newline còn lại.
+* Dùng `std::endl` liên tục làm flush chậm hơn `'\n'`.
+* Quên `#include <iomanip>` khi dùng `setprecision`.
+
+## Search Keywords
+
+input output
+nhập xuất
+cin cout cerr getline
+fixed setprecision

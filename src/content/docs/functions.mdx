@@ -1,0 +1,67 @@
+---
+title: "Functions"
+description: "Declaration, definition, default arguments, overloading, inline và recursion."
+tags: ["cpp", "functions"]
+---
+
+## Quick Notes
+
+Function giúp tách logic thành khối có tên.
+Declaration cho compiler biết chữ ký hàm; definition chứa thân hàm.
+Overloading cho phép nhiều hàm cùng tên nhưng khác tham số.
+
+## Syntax
+
+```cpp
+int add(int a, int b);
+
+int add(int a, int b)
+{
+    return a + b;
+}
+```
+
+## Example
+
+```cpp
+int power(int base, int exp = 2)
+{
+    int result = 1;
+    for (int i = 0; i < exp; ++i) {
+        result *= base;
+    }
+    return result;
+}
+
+double power(double base, int exp)
+{
+    double result = 1;
+    for (int i = 0; i < exp; ++i) {
+        result *= base;
+    }
+    return result;
+}
+```
+
+## Recursion
+
+```cpp
+int factorial(int n)
+{
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+```
+
+## Common Mistakes
+
+* Quên base case trong recursion.
+* Đặt default argument cả ở declaration và definition.
+* Trả reference tới biến local.
+
+## Search Keywords
+
+functions
+hàm
+declaration definition default arguments
+overloading inline recursion

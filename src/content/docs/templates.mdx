@@ -1,0 +1,65 @@
+---
+title: "Templates"
+description: "Function template, class template và template specialization."
+tags: ["cpp", "templates"]
+---
+
+## Quick Notes
+
+Template tạo code generic theo kiểu dữ liệu.
+Compiler sinh phiên bản cụ thể khi template được dùng.
+Template rất mạnh nhưng lỗi compile có thể dài, nên giữ interface rõ.
+
+## Syntax
+
+```cpp
+template<typename T>
+T maxOf(T a, T b)
+{
+    return a < b ? b : a;
+}
+```
+
+## Class Template
+
+```cpp
+template<typename T>
+class Box
+{
+public:
+    explicit Box(T value) : value_(value) {}
+    const T& value() const { return value_; }
+
+private:
+    T value_;
+};
+```
+
+## Specialization
+
+```cpp
+template<typename T>
+struct TypeName
+{
+    static constexpr const char* value = "unknown";
+};
+
+template<>
+struct TypeName<int>
+{
+    static constexpr const char* value = "int";
+};
+```
+
+## Common Mistakes
+
+* Tách template definition sang `.cpp` làm linker không thấy instantiation.
+* Viết template quá tổng quát nhưng yêu cầu operator không rõ.
+* Quên `typename` khi truy cập dependent type.
+
+## Search Keywords
+
+templates
+khuôn mẫu
+function template class template
+specialization typename generic programming

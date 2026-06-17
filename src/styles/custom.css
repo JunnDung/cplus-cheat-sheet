@@ -1,0 +1,26 @@
+:root {
+  --sl-color-accent-low: #d9f99d;
+  --sl-color-accent: #2f855a;
+  --sl-color-accent-high: #14532d;
+  --sl-content-width: 48rem;
+  --sl-text-5xl: 2.75rem;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #123524;
+  --sl-color-accent: #86efac;
+  --sl-color-accent-high: #dcfce7;
+}
+
+.sl-markdown-content table {
+  font-size: 0.92rem;
+}
+
+.sl-markdown-content td code,
+.sl-markdown-content li code {
+  white-space: nowrap;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 2rem;
+}

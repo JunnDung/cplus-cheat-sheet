@@ -1,0 +1,58 @@
+---
+title: "Loops"
+description: "for, while, do while và range-based for."
+tags: ["cpp", "loops"]
+---
+
+## Quick Notes
+
+`for` phù hợp khi biết số vòng lặp.
+`while` phù hợp khi lặp tới lúc điều kiện đổi.
+Range-based for giúp duyệt container ngắn và ít lỗi index.
+
+## Syntax
+
+```cpp
+for (int i = 0; i < n; ++i) {
+    work(i);
+}
+```
+
+## Example
+
+```cpp
+std::vector<int> nums = {1, 2, 3};
+
+for (int x : nums) {
+    std::cout << x << ' ';
+}
+
+for (int& x : nums) {
+    x *= 2;
+}
+```
+
+## Loop Types
+
+```cpp
+while (ready()) {
+    step();
+}
+
+do {
+    read();
+} while (!valid());
+```
+
+## Common Mistakes
+
+* Dùng `i <= n` khi index hợp lệ là `0..n-1`.
+* Quên cập nhật biến trong `while`, gây infinite loop.
+* Dùng `auto x` thay vì `auto& x` khi muốn sửa phần tử.
+
+## Search Keywords
+
+loops
+vòng lặp
+for while do while
+range based for

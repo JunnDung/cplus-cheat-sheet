@@ -1,0 +1,247 @@
+---
+title: "Interview Questions"
+description: "50 câu hỏi phỏng vấn C++ ngắn theo nhóm Basic, Pointer, OOP, STL, Memory, Modern C++ và Multithreading."
+tags: ["cpp", "interview"]
+---
+
+## Quick Notes
+
+Trang này ưu tiên câu trả lời ngắn để ôn nhanh trước phỏng vấn.
+Khi trả lời thật, hãy thêm ví dụ từ dự án bạn từng làm.
+Nếu câu hỏi có trade-off, nói rõ khi nào nên và không nên dùng.
+
+## Syntax
+
+```md
+### Câu hỏi?
+
+Trả lời ngắn:
+...
+```
+
+## Basic
+
+### 1. C++ khác C ở điểm nào?
+
+Trả lời ngắn: C++ hỗ trợ class, template, exception, RAII, overloading và STL; C tập trung procedural programming.
+
+### 2. Header file dùng để làm gì?
+
+Trả lời ngắn: Header chứa declaration để nhiều translation unit cùng biết interface.
+
+### 3. Declaration và definition khác nhau thế nào?
+
+Trả lời ngắn: Declaration giới thiệu tên/chữ ký; definition cấp phát hoặc chứa thân hàm/object.
+
+### 4. `const` dùng để làm gì?
+
+Trả lời ngắn: `const` ngăn sửa giá trị qua biến, pointer hoặc method tùy vị trí đặt.
+
+### 5. `constexpr` khác `const` thế nào?
+
+Trả lời ngắn: `constexpr` yêu cầu giá trị có thể tính ở compile time; `const` chỉ nói object không đổi sau khởi tạo.
+
+### 6. `auto` có luôn tốt không?
+
+Trả lời ngắn: Không. Dùng khi kiểu rõ ràng hoặc rất dài; tránh khi làm mất ý nghĩa API.
+
+### 7. Stack và heap khác nhau thế nào?
+
+Trả lời ngắn: Stack tự quản lý theo scope và nhanh; heap cấp phát động, sống tới khi được giải phóng hoặc owner hủy.
+
+### 8. `static` trong function nghĩa là gì?
+
+Trả lời ngắn: Biến static local được khởi tạo một lần và sống tới hết chương trình.
+
+## Pointer
+
+### 9. Pointer và reference khác nhau thế nào?
+
+Trả lời ngắn: Pointer có thể null/rebind; reference là alias, thường không null và không rebind.
+
+### 10. Dangling pointer là gì?
+
+Trả lời ngắn: Pointer trỏ tới object đã bị hủy hoặc vùng nhớ không còn hợp lệ.
+
+### 11. Null pointer là gì?
+
+Trả lời ngắn: Pointer không trỏ tới object nào; trong C++ hiện đại dùng `nullptr`.
+
+### 12. `new` và `malloc` khác nhau thế nào?
+
+Trả lời ngắn: `new` gọi constructor và trả đúng kiểu; `malloc` chỉ cấp phát bytes và trả `void*`.
+
+### 13. Tại sao cần `delete[]` cho `new[]`?
+
+Trả lời ngắn: Để gọi đúng destructor cho từng phần tử và giải phóng đúng dạng allocation.
+
+### 14. Smart pointer giải quyết vấn đề gì?
+
+Trả lời ngắn: Tự quản lý lifetime, giảm memory leak và dangling pointer.
+
+### 15. Khi nào dùng raw pointer?
+
+Trả lời ngắn: Khi chỉ quan sát object không sở hữu, interop C API, hoặc biểu diễn optional non-owning link.
+
+## OOP
+
+### 16. Encapsulation là gì?
+
+Trả lời ngắn: Che giấu dữ liệu nội bộ và chỉ expose operation hợp lệ qua public interface.
+
+### 17. Inheritance nên dùng khi nào?
+
+Trả lời ngắn: Khi có quan hệ "is-a" thật và cần polymorphism hoặc reuse interface.
+
+### 18. Polymorphism là gì?
+
+Trả lời ngắn: Cùng interface nhưng hành vi khác nhau theo type runtime hoặc compile time.
+
+### 19. Virtual function hoạt động thế nào?
+
+Trả lời ngắn: Call được dispatch qua vtable dựa trên dynamic type của object.
+
+### 20. Tại sao base class nên có virtual destructor?
+
+Trả lời ngắn: Để xóa derived object qua base pointer vẫn gọi đúng destructor chain.
+
+### 21. Pure virtual function là gì?
+
+Trả lời ngắn: Hàm `= 0`, biến class thành abstract class và buộc derived class implement.
+
+### 22. Overloading và overriding khác nhau thế nào?
+
+Trả lời ngắn: Overloading cùng tên khác tham số; overriding thay implementation virtual function ở derived class.
+
+### 23. Composition khác inheritance thế nào?
+
+Trả lời ngắn: Composition là "has-a", linh hoạt hơn khi chỉ cần dùng object khác như thành phần.
+
+## STL
+
+### 24. `vector` và `list` khác nhau thế nào?
+
+Trả lời ngắn: `vector` lưu liên tục, truy cập O(1); `list` node rời, insert/erase qua iterator O(1).
+
+### 25. Khi nào dùng `deque`?
+
+Trả lời ngắn: Khi cần push/pop hiệu quả ở cả đầu và cuối nhưng vẫn muốn random access.
+
+### 26. `map` và `unordered_map` khác nhau thế nào?
+
+Trả lời ngắn: `map` sorted và O(log n); `unordered_map` hash table, trung bình O(1), không có thứ tự.
+
+### 27. `set` và `multiset` khác nhau thế nào?
+
+Trả lời ngắn: `set` không cho duplicate; `multiset` cho nhiều phần tử cùng giá trị.
+
+### 28. Iterator invalidation là gì?
+
+Trả lời ngắn: Iterator/reference/pointer tới phần tử không còn hợp lệ sau thao tác thay đổi container.
+
+### 29. `lower_bound` trả về gì?
+
+Trả lời ngắn: Iterator tới phần tử đầu tiên không nhỏ hơn giá trị cần tìm trong range đã sort.
+
+### 30. `sort` cần comparator như thế nào?
+
+Trả lời ngắn: Comparator phải tạo strict weak ordering, thường trả `true` nếu `a` đứng trước `b`.
+
+### 31. `priority_queue` mặc định là min heap hay max heap?
+
+Trả lời ngắn: Mặc định là max heap, `top()` trả phần tử lớn nhất.
+
+## Memory
+
+### 32. RAII là gì?
+
+Trả lời ngắn: Resource Acquisition Is Initialization; object sở hữu resource và giải phóng trong destructor.
+
+### 33. Memory leak là gì?
+
+Trả lời ngắn: Vùng nhớ/resource được cấp phát nhưng không còn cách giải phóng.
+
+### 34. Move semantics giải quyết gì?
+
+Trả lời ngắn: Chuyển ownership/resource thay vì copy đắt đỏ.
+
+### 35. Copy constructor dùng khi nào?
+
+Trả lời ngắn: Khi tạo object mới từ object cùng type bằng copy.
+
+### 36. Move constructor dùng khi nào?
+
+Trả lời ngắn: Khi tạo object mới từ rvalue và có thể lấy resource của source.
+
+### 37. Rule of Three/Five/Zero là gì?
+
+Trả lời ngắn: Nếu tự quản lý resource, cần định nghĩa các special member phù hợp; tốt nhất là Rule of Zero với RAII member.
+
+### 38. `unique_ptr` và `shared_ptr` khác nhau thế nào?
+
+Trả lời ngắn: `unique_ptr` một owner và move-only; `shared_ptr` nhiều owner qua reference count.
+
+## Modern C++
+
+### 39. Lambda dùng khi nào?
+
+Trả lời ngắn: Khi cần callable ngắn tại chỗ, nhất là với algorithm hoặc callback.
+
+### 40. Structured binding là gì?
+
+Trả lời ngắn: C++17 syntax tách tuple, pair hoặc struct-like object thành nhiều biến.
+
+### 41. `std::optional` dùng để làm gì?
+
+Trả lời ngắn: Biểu diễn giá trị có thể có hoặc không, thay cho sentinel/null không rõ nghĩa.
+
+### 42. `std::variant` dùng để làm gì?
+
+Trả lời ngắn: Type-safe union, lưu một trong nhiều type được liệt kê.
+
+### 43. Concept trong C++20 là gì?
+
+Trả lời ngắn: Ràng buộc template bằng điều kiện compile-time dễ đọc hơn SFINAE.
+
+### 44. Ranges giúp gì?
+
+Trả lời ngắn: Viết pipeline algorithm rõ hơn và tránh truyền cặp iterator thủ công.
+
+### 45. `span` dùng để làm gì?
+
+Trả lời ngắn: View không sở hữu trên mảng liên tục, gồm pointer và size.
+
+## Multithreading
+
+### 46. Thread và process khác nhau thế nào?
+
+Trả lời ngắn: Process có address space riêng; thread chạy trong cùng process và chia sẻ memory.
+
+### 47. Race condition là gì?
+
+Trả lời ngắn: Kết quả phụ thuộc thứ tự interleaving không kiểm soát giữa các thread.
+
+### 48. Data race là gì?
+
+Trả lời ngắn: Hai thread truy cập cùng object, ít nhất một ghi, không đồng bộ; trong C++ là undefined behavior.
+
+### 49. Mutex dùng để làm gì?
+
+Trả lời ngắn: Bảo vệ critical section để chỉ một thread truy cập shared state tại một thời điểm.
+
+### 50. `std::lock_guard` giúp gì?
+
+Trả lời ngắn: RAII wrapper tự lock mutex khi tạo và unlock khi ra khỏi scope.
+
+## Common Mistakes
+
+* Trả lời quá lý thuyết nhưng không có ví dụ code hoặc trade-off.
+* Không nói về ownership/lifetime khi gặp câu hỏi pointer/memory.
+* Nhầm race condition với data race.
+
+## Search Keywords
+
+interview questions
+câu hỏi phỏng vấn c++
+basic pointer oop stl memory modern c++ multithreading
+raii virtual destructor move semantics data race mutex

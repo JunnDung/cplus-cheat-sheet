@@ -1,0 +1,58 @@
+---
+title: "Arrays"
+description: "C array, std::array và multidimensional array."
+tags: ["cpp", "arrays"]
+---
+
+## Quick Notes
+
+C array có kích thước cố định và không biết size ở runtime.
+`std::array` an toàn hơn vì có `.size()` và hoạt động tốt với STL.
+Với kích thước thay đổi, thường dùng `std::vector`.
+
+## Syntax
+
+```cpp
+int a[3] = {1, 2, 3};
+std::array<int, 3> b = {1, 2, 3};
+```
+
+## Example
+
+```cpp
+#include <array>
+#include <iostream>
+
+int main()
+{
+    std::array<int, 3> nums = {10, 20, 30};
+
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        std::cout << nums[i] << '\n';
+    }
+}
+```
+
+## Multidimensional Array
+
+```cpp
+int grid[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+};
+
+std::cout << grid[1][2]; // 6
+```
+
+## Common Mistakes
+
+* Truy cập ngoài biên: `a[n]` khi size là `n`.
+* Truyền C array vào hàm rồi tưởng vẫn biết size.
+* Dùng mảng lớn trên stack gây stack overflow.
+
+## Search Keywords
+
+arrays
+mảng
+c array std::array
+multidimensional array mảng hai chiều

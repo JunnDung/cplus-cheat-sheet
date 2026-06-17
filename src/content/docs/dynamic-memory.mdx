@@ -1,0 +1,50 @@
+---
+title: "Dynamic Memory"
+description: "new, delete, new[] và delete[] trong C++."
+tags: ["cpp", "memory"]
+---
+
+## Quick Notes
+
+`new` cấp phát trên heap và trả về pointer.
+Mỗi `new` phải đi với `delete`, mỗi `new[]` phải đi với `delete[]`.
+Trong C++ hiện đại, ưu tiên RAII, `std::vector` và smart pointer.
+
+## Syntax
+
+```cpp
+int* p = new int(5);
+delete p;
+```
+
+## Example
+
+```cpp
+int* values = new int[3]{1, 2, 3};
+
+for (int i = 0; i < 3; ++i) {
+    std::cout << values[i] << '\n';
+}
+
+delete[] values;
+```
+
+## Prefer RAII
+
+```cpp
+std::vector<int> values = {1, 2, 3};
+auto value = std::make_unique<int>(5);
+```
+
+## Common Mistakes
+
+* Dùng `delete` cho memory cấp phát bằng `new[]`.
+* Quên `delete`, gây memory leak.
+* Dùng pointer sau khi đã `delete`, gây dangling pointer.
+
+## Search Keywords
+
+dynamic memory
+bộ nhớ động
+new delete new[] delete[]
+heap memory leak dangling pointer

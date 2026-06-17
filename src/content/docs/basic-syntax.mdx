@@ -1,0 +1,66 @@
+---
+title: "Basic Syntax"
+description: "Cấu trúc chương trình, include, namespace, comment và statement trong C++."
+tags: ["cpp", "syntax"]
+---
+
+## Quick Notes
+
+Một chương trình C++ thường bắt đầu ở hàm `main`.
+Mỗi statement kết thúc bằng dấu `;`.
+Block dùng `{}` để gom nhiều statement.
+
+## Syntax
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    // single-line comment
+    std::cout << "C++\n";
+    return 0;
+}
+```
+
+## Building Blocks
+
+| Part | Meaning |
+| ---- | ------- |
+| `#include` | Nạp header |
+| `int main()` | Entry point |
+| `{}` | Scope hoặc block |
+| `;` | Kết thúc statement |
+| `//`, `/* */` | Comment |
+
+## Example
+
+```cpp
+#include <iostream>
+
+namespace app
+{
+    void run()
+    {
+        std::cout << "Run\n";
+    }
+}
+
+int main()
+{
+    app::run();
+}
+```
+
+## Common Mistakes
+
+* Quên `;` sau statement hoặc khai báo struct/class.
+* Nhầm `=` với `==`.
+* Lạm dụng global variable khi không cần.
+
+## Search Keywords
+
+basic syntax
+cú pháp cơ bản
+main include namespace
+statement block comment

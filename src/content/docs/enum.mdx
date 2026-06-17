@@ -1,0 +1,61 @@
+---
+title: "Enum"
+description: "enum và enum class, so sánh scoped enum với unscoped enum."
+tags: ["cpp", "enum"]
+---
+
+## Quick Notes
+
+`enum` tạo tập hằng số có tên.
+`enum class` scoped và type-safe hơn `enum` truyền thống.
+Ưu tiên `enum class` trong code hiện đại.
+
+## Syntax
+
+```cpp
+enum class Color
+{
+    Red,
+    Green,
+    Blue,
+};
+```
+
+## Comparison
+
+| Feature | `enum` | `enum class` |
+| ------- | ------ | ------------ |
+| Scope | Enumerator lọt ra scope ngoài | Enumerator nằm trong enum |
+| Convert to int | Tự động | Cần cast |
+| Type safety | Thấp hơn | Cao hơn |
+| Preferred | Legacy/C API | Modern C++ |
+
+## Example
+
+```cpp
+enum class Status
+{
+    Pending,
+    Done,
+    Failed,
+};
+
+Status status = Status::Done;
+
+if (status == Status::Done) {
+    std::cout << "ok\n";
+}
+```
+
+## Common Mistakes
+
+* Dùng `enum` unscoped gây trùng tên enumerator.
+* Quên prefix `Color::Red` với `enum class`.
+* Cast enum sang int quá sớm làm mất type safety.
+
+## Search Keywords
+
+enum
+liệt kê
+enum class scoped enum
+type safe enumerator

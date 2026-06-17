@@ -1,0 +1,63 @@
+---
+title: "Conditions"
+description: "if, else, switch và switch initializer."
+tags: ["cpp", "conditions"]
+---
+
+## Quick Notes
+
+Dùng `if/else` cho điều kiện linh hoạt.
+Dùng `switch` khi so sánh một giá trị với nhiều case rời rạc.
+C++17 hỗ trợ initializer trong `if` và `switch` để giới hạn scope biến tạm.
+
+## Syntax
+
+```cpp
+if (score >= 90) {
+    grade = 'A';
+} else {
+    grade = 'B';
+}
+```
+
+## Example
+
+```cpp
+int code = 2;
+
+switch (code) {
+case 1:
+    std::cout << "one\n";
+    break;
+case 2:
+    std::cout << "two\n";
+    break;
+default:
+    std::cout << "other\n";
+}
+```
+
+## Modern Switch
+
+```cpp
+switch (int value = getValue(); value) {
+case 0:
+    handleZero();
+    break;
+default:
+    handle(value);
+}
+```
+
+## Common Mistakes
+
+* Quên `break` trong `switch` làm rơi xuống case tiếp theo.
+* Viết điều kiện quá dài thay vì tách biến trung gian.
+* Dùng assignment `=` trong điều kiện khi muốn comparison `==`.
+
+## Search Keywords
+
+conditions
+điều kiện
+if else switch
+switch initializer modern syntax

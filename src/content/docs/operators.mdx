@@ -1,0 +1,56 @@
+---
+title: "Operators"
+description: "Arithmetic, comparison, logical, assignment, bitwise và ternary operators."
+tags: ["cpp", "operators"]
+---
+
+## Quick Notes
+
+Operator giúp tạo biểu thức từ biến và literal.
+Ưu tiên toán tử có thể gây bất ngờ, nên dùng ngoặc khi biểu thức dài.
+Bitwise operator rất hay dùng trong competitive programming.
+
+## Syntax
+
+```cpp
+int sum = a + b;
+bool ok = x > 0 && x < 10;
+int mask = 1 << bit;
+```
+
+## Operator Groups
+
+| Group | Operators | Example |
+| ----- | --------- | ------- |
+| Arithmetic | `+ - * / %` | `x % 2 == 0` |
+| Comparison | `== != < > <= >=` | `a <= b` |
+| Logical | `&& || !` | `ok && ready` |
+| Assignment | `= += -= *= /= %=` | `x += 3` |
+| Bitwise | `&`, `&#124;`, `^`, `~`, `<<`, `>>` | `mask & (1 << i)` |
+| Ternary | `?:` | `x > 0 ? x : -x` |
+
+## Example
+
+```cpp
+int a = 10;
+int b = 3;
+
+int div = a / b;          // 3
+int mod = a % b;          // 1
+bool inside = a >= 1 && a <= 20;
+int withBit = a | (1 << 2);
+int sign = a >= 0 ? 1 : -1;
+```
+
+## Common Mistakes
+
+* `a / b` với hai số nguyên sẽ trả về số nguyên.
+* `&&` là logical AND, còn `&` là bitwise AND.
+* `1 << i` overflow nếu `i` quá lớn với kiểu `int`.
+
+## Search Keywords
+
+operators
+toán tử
+arithmetic comparison logical assignment bitwise ternary
+and or shift modulo

@@ -1,0 +1,71 @@
+---
+title: "OOP"
+description: "Class, object, constructor, destructor, encapsulation, inheritance và polymorphism."
+tags: ["cpp", "oop"]
+---
+
+## Quick Notes
+
+OOP gom dữ liệu và hành vi vào class.
+Encapsulation giúp bảo vệ invariant qua `private` member và public method.
+Polymorphism runtime trong C++ thường dùng `virtual` function.
+
+## Syntax
+
+```cpp
+class User
+{
+public:
+    explicit User(std::string name) : name_(std::move(name)) {}
+    const std::string& name() const { return name_; }
+
+private:
+    std::string name_;
+};
+```
+
+## Example
+
+```cpp
+class Shape
+{
+public:
+    virtual ~Shape() = default;
+    virtual double area() const = 0;
+};
+
+class Circle : public Shape
+{
+public:
+    explicit Circle(double r) : r_(r) {}
+    double area() const override { return 3.14159 * r_ * r_; }
+
+private:
+    double r_;
+};
+```
+
+## Concepts
+
+| Concept | Meaning |
+| ------- | ------- |
+| Class | Blueprint |
+| Object | Instance |
+| Constructor | Khởi tạo object |
+| Destructor | Dọn tài nguyên |
+| Inheritance | Tái sử dụng interface/behavior |
+| Virtual function | Dispatch runtime |
+| Pure virtual | `= 0`, tạo abstract class |
+
+## Common Mistakes
+
+* Base class có virtual function nhưng destructor không virtual.
+* Dùng inheritance khi composition đơn giản hơn.
+* Quên `override`, khó phát hiện sai chữ ký hàm.
+
+## Search Keywords
+
+oop
+lập trình hướng đối tượng
+class object constructor destructor
+encapsulation inheritance polymorphism virtual pure virtual

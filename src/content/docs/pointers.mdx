@@ -1,0 +1,56 @@
+---
+title: "Pointers"
+description: "Pointer basics, dereference, pointer arithmetic, pointer vs reference và null pointer."
+tags: ["cpp", "pointers"]
+---
+
+## Quick Notes
+
+Pointer lưu địa chỉ của object.
+Dùng `*p` để dereference và `&x` để lấy địa chỉ.
+Trong C++ hiện đại, ưu tiên reference hoặc smart pointer khi phù hợp.
+
+## Syntax
+
+```cpp
+int x = 5;
+int* p = &x;
+*p = 10;
+```
+
+## Example
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    int values[] = {10, 20, 30};
+    int* p = values;
+
+    std::cout << *p << '\n';     // 10
+    std::cout << *(p + 1) << '\n'; // 20
+}
+```
+
+## Pointer vs Reference
+
+| Feature | Pointer | Reference |
+| ------- | ------- | --------- |
+| Null | Có thể `nullptr` | Không nên null |
+| Rebind | Có thể trỏ sang object khác | Không rebind |
+| Syntax | `p->x`, `*p` | Dùng như object |
+
+## Common Mistakes
+
+* Dereference `nullptr`.
+* Trả pointer tới biến local.
+* Pointer arithmetic ngoài vùng mảng hợp lệ.
+
+## Search Keywords
+
+pointers
+con trỏ
+dereference địa chỉ
+pointer arithmetic nullptr
+pointer vs reference
